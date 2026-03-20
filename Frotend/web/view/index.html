@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>API PRACTICA</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymus">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
+</head>
+<body>
+    <header>
+        <nav>
+            <a href="#" onclick="goTo('users')">Users</a>
+            <a href="#" onclick="goTo('products')">Products</a>
+        </nav>
+    </header>
+    <div id="users">
+        <div class="container-cr-upt" id="create-update">
+            <strong><h1>Users section</h1></strong>
+        </div>
+    </div>
+    <div id="products">
+        <div class="container-cr-upt" id="create-update">
+            <strong><h1>Products section</h1></strong>
+            <h2 id="title-form">Create product</h2>
+            <form id="formCreate">
+            <label for="cr-title" class="label-form">Title</label>
+            <input type="text" class="form-control" id="cr-title" placeholder="Enter the title of product">
+            <label for="cr-description" class="label-form">Description</label>
+            <input type="text" class="form-control" id="cr-description" placeholder="Enter the description of product">
+            <label for="cr-category" class="label-form">Category</label>
+            <input type="text" class="form-control" id="cr-category" placeholder="Enter the category of product">
+            <label for="cr-price" class="label-form">Price</label>
+            <input type="Number" step="any" name="decimal" class="form-control"  id="cr-price" placeholder="Enter the price of product">
+            <label for="cr-stock" class="label-form">Stock</label>
+            <input type="Number" class="form-control" id="cr-stock" placeholder="Enter the stock if product">
+            <br>
+            <button class="btn btn-success" id="btnCreate">Create</button>
+            </form>
+        </div>
+
+        </div>
+        <div class="container-read" id="read">
+            <h2>Products List</h2>
+            <h3>Filter products by their id</h3>
+            <label for="idFilter">Id</label>
+            <input type="text" class="form-control" id="idFilter"  placeholder="Enter the product id you want to search for" onchange="getFindByIdProduct()">
+            <br>
+            <h3>Get all the products</h3>
+            <button class="btn btn-success" onclick="getAllProducts()">Consult</button>
+            <table class="table">
+                <thead>
+                    <th>ID</th>
+                    <th>Title</th>
+                    <th>Description</th>
+                    <th>Category</th>
+                    <th>Price</th>
+                    <th>Stock</th>
+                </thead>
+                <tbody id="container-registers">
+
+                </tbody>
+            </table>
+        </div>
+    </div>
+    <script src="/web/js/const.js"></script>
+    <script src="/web/js/utils.js"></script>
+    <script src="/web/js/api.js"></script>
+    <script src="/web/js/products.js"></script>
+</body>
+</html>
