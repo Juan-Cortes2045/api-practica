@@ -11609,6 +11609,14 @@
       "category": "Japon",
       "price": 30,
       "stock": 40
+    },
+    {
+      "id": "201",
+      "title": "Iphone 18",
+      "description": "celular de apple",
+      "category": "tecnologia",
+      "price": 2000,
+      "stock": 16
     }
   ],
   "users": [
@@ -30088,6 +30096,26 @@
       },
       "views": 867,
       "userId": 187
+    },
+    {
+      "id": "252",
+      "title": "Accidente en marte",
+      "body": "Cohete se estrella en marte por excases de combustible",
+      "likes": 16,
+      "dislikes": 1,
+      "views": 400,
+      "userId": 180
+    },
+    {
+      "id": "253",
+      "title": "Es atrapado jefe del cartel de mexico",
+      "body": "Jefe del cartel de mexico es atrapado en la madrugada del dia de hoy",
+      "reactions": {
+        "likes": 59,
+        "dislikes": 5
+      },
+      "views": 200,
+      "userId": 200
     }
   ],
   "carts": [

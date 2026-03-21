@@ -46,16 +46,26 @@ function loadTable(table, data) {
 
 // Determinar campos a mostrar según el tipo de datos
 function getDisplayFields(data) {
-    if (data.title) { // Es un producto
+    if (data.body) { // Es un post 
         return {
             id: data.id,
-            title: data.title,
-            description: data.description,
-            category: data.category,
-            price: data.price,
-            stock: data.stock
+            title: data.title || '',
+            body: data.body || '',
+            likes: data.reactions?.likes || data.likes || '',
+            dislikes: data.reactions?.dislikes || data.dislikes || '',
+            views: data.views || '',
+            userId: data.userId || ''
         };
-    } else if (data.firstName || data.name) { // Es un usuario
+    } else if (data.title) { // Es un producto
+        return {
+            id: data.id,
+            title: data.title || '',
+            description: data.description || '',
+            category: data.category || '',
+            price: data.price || '',
+            stock: data.stock || ''
+        };
+    } else if (data.firstName || data.lastName) { // Es un usuario
         return {
             id: data.id,
             firstName: data.firstName || data.name || '',
@@ -75,9 +85,11 @@ function clearTable(table) {
 
 // Manejar eliminación
 function handleDelete(data, table) {
-    const entityType = data.title ? 'Product' : 'User';
+    const entityType = data.hasOwnProperty('body') ? 'Post' : data.hasOwnProperty('title') ? 'Product' : 'User';
     if (confirm(`Are you sure you want to delete this ${entityType}?`)) {
-        if (data.title) {
+        if (data.hasOwnProperty('body')) {
+            deletePost(data.id);
+        } else if (data.hasOwnProperty('title')) {
             deleteProduct(data.id);
         } else {
             deleteUser(data.id);
@@ -87,7 +99,9 @@ function handleDelete(data, table) {
 
 // Manejar edición
 function handleEdit(data) {
-    if (data.title) {
+    if (data.hasOwnProperty('body')) {
+        fillFormForEdit(data, 'post');
+    } else if (data.hasOwnProperty('title')) {
         fillFormForEdit(data, 'products');
     } else {
         fillFormForEdit(data, 'users');
@@ -96,12 +110,12 @@ function handleEdit(data) {
 
 // Llenar formulario para edición (genérico)
 function fillFormForEdit(data, entityType) {
-    const titleForm = document.getElementById(`title-form${entityType === 'users' ? '-users' : ''}`);
-    const btnCreate = document.getElementById(`btnCreate${entityType === 'users' ? 'Users' : ''}`);
-    const formId = entityType === 'users' ? 'formCreateUsers' : 'formCreate';
-    const containerUpdateId = entityType === 'users' ? 'create-update-users' : 'create-update-products';
+    const titleForm = document.getElementById(`title-form${entityType === 'users' ? '-users' : entityType === 'post' ? '-post' : ''}`);
+    const btnCreate = document.getElementById(`btnCreate${entityType === 'users' ? 'Users' : entityType === 'post' ? 'Post' : ''}`);
+    const formId = entityType === 'users' ? 'formCreateUsers' : entityType === 'post' ? 'formCreatePost' : 'formCreate';
+    const containerUpdateId = entityType === 'users' ? 'create-update-users' : entityType === 'post' ? 'create-update-posts' : 'create-update-products';
 
-    titleForm.innerText = `Edit ${entityType === 'users' ? 'user' : 'product'}`;
+    titleForm.innerText = `Edit ${entityType === 'users' ? 'user' : entityType === 'post' ? 'post' : 'product'}`;
     btnCreate.textContent = "Update";
 
     if (entityType === 'products') {
@@ -115,7 +129,7 @@ function fillFormForEdit(data, entityType) {
             event.preventDefault();
             updateProduct(data.id);
         };
-    } else {
+    } else if (entityType === 'users') {
         document.getElementById("cr-firstName").value = data.firstName || data.name || "";
         document.getElementById("cr-lastName").value = data.lastName || "";
         document.getElementById("cr-age").value = data.age || "";
@@ -125,6 +139,18 @@ function fillFormForEdit(data, entityType) {
         btnCreate.onclick = (event) => {
             event.preventDefault();
             updateUser(data.id);
+        };
+    } else if (entityType === 'post') {
+        document.getElementById("cr-title-post").value = data.title || "";
+        document.getElementById("cr-body-post").value = data.body || "";
+        document.getElementById("cr-likes-post").value = data.reactions?.likes || data.likes || 0;
+        document.getElementById("cr-dislikes-post").value = data.reactions?.dislikes || data.dislikes || 0;
+        document.getElementById("cr-views-post").value = data.views || 0;
+        document.getElementById("cr-userId-post").value = data.userId || "";
+
+        btnCreate.onclick = (event) => {
+            event.preventDefault();
+            updatePost(data.id);
         };
     }
 

@@ -45,7 +45,7 @@ function clearUserForm() {
     resetUserForm();
 }
 
-// Resetear botón a estado "Crear"
+// Resetear formulario a estado "Crear"
 function resetUserForm() {
     document.getElementById("title-form-users").innerText = "Create user";
     const btnCreate = document.getElementById("btnCreateUsers");
@@ -114,6 +114,7 @@ async function createUser() {
         alert("User created successfully");
         clearUserForm();
         await getAllUsers();
+        document.getElementById("read-users").scrollIntoView({ behavior: "smooth" });
     } catch (error) {
         console.error("Error creating user:", error);
         alert("Error creating user");
@@ -126,6 +127,7 @@ async function deleteUser(id) {
         await queue(`${usersURL}/${id}`, deletes);
         alert("User deleted successfully");
         await getAllUsers();
+        document.getElementById("read-users").scrollIntoView({ behavior: "smooth" });
     } catch (error) {
         console.error("Error deleting user:", error);
         alert("Error deleting user");
@@ -153,6 +155,7 @@ async function updateUser(id) {
         resetUserForm();
         clearUserForm();
         await getAllUsers();
+        document.getElementById("read-users").scrollIntoView({ behavior: "smooth" });
     } catch (error) {
         console.error("Error updating user:", error);
         alert("Error updating user");
@@ -165,5 +168,4 @@ async function initUserForm() {
         event.preventDefault();
         createUser();
     };
-    await getAllUsers();
 }

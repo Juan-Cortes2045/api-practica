@@ -4,8 +4,8 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>API PRACTICA</title>
-    <link rel="stylesheet" href="/web/css/styles.css">
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymus">
+    <link rel="stylesheet" href="/Frotend/web/css/styles.css">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
 </head>
 <body>
@@ -13,6 +13,7 @@
         <nav>
             <a href="#" onclick="goTo('users', this); return false;">Users</a>
             <a href="#" onclick="goTo('products', this); return false;">Products</a>
+            <a href="#" onclick="goTo('post', this); return false;">Post</a>
         </nav>
     </header>
     <div id="users" class="page active">
@@ -101,18 +102,62 @@
                     </tbody>
                 </table>
             </div>
+    </div>
+    <div id="post" class="page">
+        <div class="container-cr-upt" id="create-update-posts"></div>
+        <strong><h1>Posts section</h1></strong>
+        <h2 id="title-form-post">Create post</h2>
+        <form id="formCreatePost">
+            <label for="cr-title-post" class="label-form">Title</label>
+            <input type="text" id="cr-title-post" class="form-control" placeholder="Enter the tile of post">
+            <label for="cr-body-post" class="label-form">Body</label>
+            <input type="text" id="cr-body-post" class="form-control" placeholder="Enter the body of post">
+            <label for="cr-likes-post" class="label-form">Number of Likes</label>
+            <input type="number" id="cr-likes-post" class="form-control" placeholder="Enter the number of likes">
+            <label for="cr-dislikes-post" class="label-form">Dislikes</label>
+            <input type="number" id="cr-dislikes-post" class="form-control" placeholder="Enter the number of dislikes">
+            <label for="cr-views-post" class="label-form">Views</label>
+            <input type="number" id="cr-views-post" class="form-control" placeholder="Enter the number of views">
+            <label for="cr-userId-post" class="label-form">User id</label>
+            <input type="number" id="cr-userId-post" class="form-control" placeholder="Enter the user id">
+            <button class="btn btn-success" id="btnCreatePost">Create</button>
+        </form>
+
+        <div class="container-read" id="read-post">
+            <h2>Posts List</h2>
+            <h3>Filter posts by their id</h3>
+            <input type="text" class="form-control" id="idFilterPost" placeholder="Enter the post id you want to search for" onchange="getFindByIdPost()">
+            <br>
+            <h3>Get all post</h3>
+            <button class="btn btn-success" onclick="getAllPosts()">Consult</button>
+            <table class="table">
+                <thead>
+                    <th>Id</th>
+                    <th>Tile</th>
+                    <th>Body</th>
+                    <th>Likes</th>
+                    <th>Dislikes</th>
+                    <th>Views</th>
+                    <th>User Id</th>
+                </thead>
+                <tbody id="container-registers-posts">
+
+                </tbody>
+            </table>
         </div>
     </div>
-    <script src="/web/js/const.js"></script>
-    <script src="/web/js/utils.js"></script>
-    <script src="/web/js/api.js"></script>
-    <script src="/web/js/products.js"></script>
-    <script src="/web/js/users.js"></script>
+    <script src="/Frotend/web/js/const.js"></script>
+    <script src="/Frotend/web/js/utils.js"></script>
+    <script src="/Frotend/web/js/api.js"></script>
+    <script src="/Frotend/web/js/products.js"></script>
+    <script src="/Frotend/web/js/users.js"></script>
+    <script src="/Frotend/web/js/posts.js"></script>
     <script>
         // Inicializar aplicación cuando carga el DOM
         document.addEventListener('DOMContentLoaded', async () => {
             await initProductForm();
             await initUserForm();
+            await initPostForm();
         });
     </script>
 </body>

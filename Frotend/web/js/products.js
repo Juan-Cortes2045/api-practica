@@ -105,6 +105,7 @@ async function createProduct() {
         alert("Product created successfully");
         clearProductForm();
         await getAllProducts();
+        document.getElementById("read").scrollIntoView({ behavior: "smooth" });
     } catch (error) {
         console.error("Error creating product:", error);
         alert("Error creating product");
@@ -117,6 +118,7 @@ async function deleteProduct(id) {
         await queue(`${productsURL}/${id}`, deletes);
         alert("Product deleted successfully");
         await getAllProducts();
+        document.getElementById("read").scrollIntoView({ behavior: "smooth" });
     } catch (error) {
         console.error("Error deleting product:", error);
         alert("Error deleting product");
@@ -144,6 +146,7 @@ async function updateProduct(id) {
         resetProductForm();
         clearProductForm();
         await getAllProducts();
+        document.getElementById("read").scrollIntoView({ behavior: "smooth" });
     } catch (error) {
         console.error("Error updating product:", error);
         alert("Error updating product");
@@ -156,5 +159,4 @@ async function initProductForm() {
         event.preventDefault();
         createProduct();
     };
-    await getAllProducts();
 }
