@@ -1,4 +1,8 @@
-// Cargar datos en tabla
+// Este archivo contiene funciones utilitarias compartidas por toda la aplicacion.
+// Incluye manejo de tablas, navegacion, edicion y eliminacion de datos.
+
+// Esta funcion carga datos en una tabla HTML.
+// Si registers es un array, carga cada elemento; si no, carga el elemento unico.
 function loadData(table, registers) {
     clearTable(table);
     if (Array.isArray(registers)) {
@@ -8,7 +12,8 @@ function loadData(table, registers) {
     }
 }
 
-// Crear fila en tabla
+// Esta funcion crea una fila en la tabla para un registro.
+// Agrega celdas con los datos y botones de editar y eliminar.
 function loadTable(table, data) {
     const register = document.createElement("tr");
     const btnDelete = document.createElement("button");
@@ -22,19 +27,21 @@ function loadTable(table, data) {
     btnUpdate.className = "btn btn-warning";
     btnUpdate.type = "button";
 
-    // Obtener campos dinámicamente según la entidad
+    // Obtener los campos a mostrar segun el tipo de dato
     const fieldsToDisplay = getDisplayFields(data);
     
+    // Crear celdas para cada campo
     Object.values(fieldsToDisplay).forEach(element => {
         const cell = document.createElement("td");
         cell.innerText = element;
         register.appendChild(cell);
     });
 
-    // Agregar botones de acción
+    // Crear celda para los botones de accion
     const actionCell = document.createElement("td");
     actionCell.className = "action-buttons";
     
+    // Conectar eventos de click a las funciones de eliminar y editar
     btnDelete.onclick = () => handleDelete(data, table);
     btnUpdate.onclick = () => handleEdit(data);
     
@@ -44,9 +51,11 @@ function loadTable(table, data) {
     table.appendChild(register);
 }
 
-// Determinar campos a mostrar según el tipo de datos
+// Esta funcion determina que campos mostrar en la tabla segun el tipo de dato.
+// Para posts, productos o usuarios, devuelve un objeto con los campos apropiados.
 function getDisplayFields(data) {
-    if (data.body) { // Es un post 
+    if (data.body) {
+        // Es un post
         return {
             id: data.id,
             title: data.title || '',
@@ -56,7 +65,8 @@ function getDisplayFields(data) {
             views: data.views || '',
             userId: data.userId || ''
         };
-    } else if (data.title) { // Es un producto
+    } else if (data.title) {
+        // Es un producto
         return {
             id: data.id,
             title: data.title || '',
@@ -65,7 +75,8 @@ function getDisplayFields(data) {
             price: data.price || '',
             stock: data.stock || ''
         };
-    } else if (data.firstName || data.lastName) { // Es un usuario
+    } else if (data.firstName || data.lastName) {
+        // Es un usuario
         return {
             id: data.id,
             firstName: data.firstName || data.name || '',
@@ -78,12 +89,13 @@ function getDisplayFields(data) {
     return data;
 }
 
-// Limpiar tabla
+// Esta funcion limpia todas las filas de una tabla.
 function clearTable(table) {
     table.innerHTML = "";
 }
 
-// Manejar eliminación
+// Esta funcion maneja la eliminacion de un registro.
+// Determina el tipo de entidad y llama a la funcion de eliminacion correspondiente.
 function handleDelete(data, table) {
     const entityType = data.hasOwnProperty('body') ? 'Post' : data.hasOwnProperty('title') ? 'Product' : 'User';
     if (confirm(`Are you sure you want to delete this ${entityType}?`)) {
@@ -97,7 +109,8 @@ function handleDelete(data, table) {
     }
 }
 
-// Manejar edición
+// Esta funcion maneja la edicion de un registro.
+// Determina el tipo de entidad y llama a la funcion de edicion correspondiente.
 function handleEdit(data) {
     if (data.hasOwnProperty('body')) {
         fillFormForEdit(data, 'post');
@@ -108,13 +121,14 @@ function handleEdit(data) {
     }
 }
 
-// Llenar formulario para edición (genérico)
+// Esta funcion llena el formulario de edicion con los datos de un registro.
+// Configura el titulo, botones y campos segun el tipo de entidad.
 function fillFormForEdit(data, entityType) {
     const titleForm = document.getElementById(`title-form${entityType === 'users' ? '-users' : entityType === 'post' ? '-post' : ''}`);
     const btnCreate = document.getElementById(`btnCreate${entityType === 'users' ? 'Users' : entityType === 'post' ? 'Post' : ''}`);
     const formId = entityType === 'users' ? 'formCreateUsers' : entityType === 'post' ? 'formCreatePost' : 'formCreate';
     const containerUpdateId = entityType === 'users' ? 'create-update-users' : entityType === 'post' ? 'create-update-posts' : 'create-update-products';
-
+    
     titleForm.innerText = `Edit ${entityType === 'users' ? 'user' : entityType === 'post' ? 'post' : 'product'}`;
     btnCreate.textContent = "Update";
 
@@ -154,21 +168,62 @@ function fillFormForEdit(data, entityType) {
         };
     }
 
-    document.getElementById(containerUpdateId).scrollIntoView({ behavior: "smooth" });
+    scrollIntoViewIfActive(containerUpdateId);
 }
 
-// Navegar entre páginas
-function goTo(paginaId, linkClickeado) {
-    document.querySelectorAll('nav a').forEach(a =>
-        a.classList.remove('active')
-    );
-
-    document.querySelectorAll('.page').forEach(p =>
-        p.classList.remove('active')
-    );
-
-    document.getElementById(paginaId).classList.add('active');
-    linkClickeado.classList.add('active');
+// Esta funcion hace scroll a un elemento si esta en una pagina activa.
+// Se usa para mostrar secciones especificas despues de acciones.
+function scrollIntoViewIfActive(elementId) {
+    const el = document.getElementById(elementId);
+    if (!el) return;
+    const page = el.closest(".page");
+    if (page && page.classList.contains("active")) {
+        el.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    }
 }
 
+// Esta funcion cambia a una pagina especifica en la aplicacion.
+// Actualiza la navegacion y guarda la pagina activa en sessionStorage.
+function goTo(pageId, clickedLink) {
+    const page = document.getElementById(pageId);
+    if (!page || !clickedLink) return;
 
+    try {
+        sessionStorage.setItem("activePage", pageId);
+    } catch (e) {
+        /* ignore private mode / quota */
+    }
+
+    // Remover clase active de todos los links y paginas
+    document.querySelectorAll("nav a").forEach((a) => a.classList.remove("active"));
+    document.querySelectorAll(".page").forEach((p) => p.classList.remove("active"));
+    
+    // Agregar clase active a la pagina y link seleccionados
+    page.classList.add("active");
+    clickedLink.classList.add("active");
+}
+
+// Esta funcion restaura la ultima pagina visitada despues de recargar.
+// Si no hay pagina guardada, va a la pagina de usuarios por defecto.
+function restoreSavedPage() {
+    const usersLink = document.querySelector('nav a[data-page="users"]');
+    let saved;
+    try {
+        saved = sessionStorage.getItem("activePage");
+    } catch (e) {
+        saved = null;
+    }
+
+    if (!saved) {
+        if (usersLink) goTo("users", usersLink);
+        return;
+    }
+
+    const link = document.querySelector(`nav a[data-page="${saved}"]`);
+    if (!link || !document.getElementById(saved)) {
+        if (usersLink) goTo("users", usersLink);
+        return;
+    }
+
+    goTo(saved, link);
+}

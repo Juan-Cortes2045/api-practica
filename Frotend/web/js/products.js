@@ -1,17 +1,23 @@
-/**
- * Gestión de Productos CRUD
- * Operaciones: Create, Read, Update, Delete
- */
+// Este archivo maneja todas las operaciones CRUD para los productos.
+// Incluye crear, leer, actualizar y eliminar productos.
+// Tambien maneja la validacion de formularios y la interaccion con la interfaz.
 
+// ID del formulario HTML usado para crear o editar productos.
 const PRODUCT_FORM_ID = "formCreate";
+
+// Lista de IDs de los campos del formulario de productos que deben ser validados.
 const PRODUCT_FIELDS = ["cr-title", "cr-description", "cr-category", "cr-price", "cr-stock"];
+
+// ID del contenedor HTML donde se muestran los productos en la tabla.
 const PRODUCT_CONTAINER_ID = "container-registers";
+
+// ID de la seccion de actualizacion de productos.
 const PRODUCT_UPDATE_ID = "create-update-products";
 
-// Validar campos del formulario
+// Esta funcion verifica si todos los campos del formulario de productos estan llenos.
+// Si algun campo esta vacio, muestra una alerta y devuelve falso.
 function validateProductForm() {
     const values = PRODUCT_FIELDS.map(id => document.getElementById(id).value.trim());
-    
     if (values.some(value => value === "")) {
         alert("Please fill all the fields");
         return false;
@@ -19,7 +25,8 @@ function validateProductForm() {
     return true;
 }
 
-// Obtener datos del formulario
+// Esta funcion obtiene los datos del formulario de productos.
+// Devuelve un objeto con todos los valores del formulario.
 function getProductFormData() {
     return {
         title: document.getElementById("cr-title").value.trim(),
@@ -30,13 +37,14 @@ function getProductFormData() {
     };
 }
 
-// Limpiar formulario
+// Esta funcion limpia el formulario de productos y lo resetea a su estado inicial.
 function clearProductForm() {
     document.getElementById(PRODUCT_FORM_ID).reset();
     resetProductForm();
 }
 
-// Resetear botón a estado "Crear"
+// Esta funcion resetea el formulario de productos al estado de "Crear".
+// Cambia el titulo y el texto del boton, y configura el evento onclick.
 function resetProductForm() {
     document.getElementById("title-form").innerText = "Create product";
     const btnCreate = document.getElementById("btnCreate");
@@ -47,7 +55,7 @@ function resetProductForm() {
     };
 }
 
-// Cargar todos los productos
+// Esta funcion carga todos los productos desde la API y los muestra en la tabla.
 async function getAllProducts() {
     try {
         const products = await queue(productsURL, get);
@@ -59,7 +67,7 @@ async function getAllProducts() {
     }
 }
 
-// Buscar producto por ID
+// Esta funcion busca un producto especifico por su ID y lo muestra en la tabla.
 async function getFindByIdProduct() {
     try {
         const id = document.getElementById("idFilter").value.trim();
@@ -78,7 +86,8 @@ async function getFindByIdProduct() {
     }
 }
 
-// Generar nuevo ID para productos
+// Esta funcion genera un nuevo ID unico para un producto.
+// Busca el ID mas alto entre todos los productos existentes y suma 1.
 async function generateProductID() {
     const products = await queue(productsURL, get);
     
@@ -90,7 +99,8 @@ async function generateProductID() {
     return maxId + 1;
 }
 
-// Crear nuevo producto
+// Esta funcion crea un nuevo producto.
+// Valida el formulario, genera un ID, crea el objeto y lo guarda en la API.
 async function createProduct() {
     try {
         if (!validateProductForm()) return;
@@ -112,20 +122,22 @@ async function createProduct() {
     }
 }
 
-// Eliminar producto
+// Esta funcion elimina un producto por su ID.
+// Pide confirmacion antes de eliminar.
 async function deleteProduct(id) {
     try {
         await queue(`${productsURL}/${id}`, deletes);
         alert("Product deleted successfully");
         await getAllProducts();
-        document.getElementById("read").scrollIntoView({ behavior: "smooth" });
+        scrollIntoViewIfActive("read");
     } catch (error) {
         console.error("Error deleting product:", error);
         alert("Error deleting product");
     }
 }
 
-// Actualizar producto
+// Esta funcion actualiza un producto existente.
+// Pide confirmacion, valida el formulario y guarda los cambios.
 async function updateProduct(id) {
     try {
         if (!confirm("Are you sure you want to update this product?")) {
@@ -146,14 +158,15 @@ async function updateProduct(id) {
         resetProductForm();
         clearProductForm();
         await getAllProducts();
-        document.getElementById("read").scrollIntoView({ behavior: "smooth" });
+        scrollIntoViewIfActive("read");
     } catch (error) {
         console.error("Error updating product:", error);
         alert("Error updating product");
     }
 }
 
-// Inicializar formulario de creación
+// Esta funcion inicializa el formulario de creacion de productos.
+// Conecta el evento click del boton de crear con la funcion createProduct.
 async function initProductForm() {
     document.getElementById("btnCreate").onclick = (event) => {
         event.preventDefault();

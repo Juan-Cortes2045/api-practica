@@ -1,9 +1,21 @@
+// Este archivo maneja todas las operaciones CRUD para los posts.
+// Incluye crear, leer, actualizar y eliminar posts.
+// Tambien maneja la validacion de formularios y la interaccion con la interfaz.
+
+// ID del formulario HTML usado para crear o editar posts.
 const POST_FORM_ID = "formCreatePost";
+
+// Lista de IDs de los campos del formulario de posts que deben ser validados.
 const POST_FIELDS = ["cr-title-post", "cr-body-post", "cr-likes-post", "cr-dislikes-post", "cr-views-post", "cr-userId-post"];
-const POST_CONTAINER_ID = "container-registers-posts"; 
+
+// ID del contenedor HTML donde se muestran los posts en la tabla.
+const POST_CONTAINER_ID = "container-registers-posts";
+
+// ID de la seccion de actualizacion de posts.
 const POST_UPDATE_ID = "create-update-posts";
 
-//Validar campos del formulario
+// Esta funcion verifica si todos los campos del formulario de posts estan llenos.
+// Si algun campo esta vacio, muestra una alerta y devuelve falso.
 function validatePostForm(){
     const values=POST_FIELDS.map(id=>document.getElementById(id).value.trim());
     if(values.some(value => value === "")){
@@ -14,7 +26,8 @@ function validatePostForm(){
     return true;
 }
 
-//Obtener datos del formulario
+// Esta funcion obtiene los datos del formulario de posts.
+// Devuelve un objeto con todos los valores del formulario.
 function getPostFormData(){
     return {
         title: document.getElementById("cr-title-post").value.trim(),
@@ -28,13 +41,14 @@ function getPostFormData(){
     };
 }
 
-//Limpiar formulario
+// Esta funcion limpia el formulario de posts y lo resetea a su estado inicial.
 function clearPostForm(){
     document.getElementById(POST_FORM_ID).reset();
     resetPostForm();
 }
 
-//Resetear formulario a estado "Crear"
+// Esta funcion resetea el formulario de posts al estado de "Crear".
+// Cambia el titulo y el texto del boton, y configura el evento onclick.
 function resetPostForm(){
     document.getElementById("title-form-post").innerText="Create Post";
     const btnCreate= document.getElementById("btnCreatePost");
@@ -46,7 +60,7 @@ function resetPostForm(){
     };
 }
 
-//Cargar todos los usuarios
+// Esta funcion carga todos los posts desde la API y los muestra en la tabla.
 async function getAllPosts() {
     try{
         const posts= await queue(postsURL,get);
@@ -58,7 +72,7 @@ async function getAllPosts() {
     }
 }
 
-//Buscar usuario por Id
+// Esta funcion busca un post especifico por su ID y lo muestra en la tabla.
 async function getFindByIdPost() {
     try{
         const id= document.getElementById("idFilterPost").value.trim();
@@ -76,7 +90,8 @@ async function getFindByIdPost() {
     } 
 }
 
-//Generar nuevo Id para posts
+// Esta funcion genera un nuevo ID unico para un post.
+// Busca el ID mas alto entre todos los posts existentes y suma 1.
 async function generatePostId(params) {
     const posts = await queue(postsURL, get);
     
@@ -88,6 +103,8 @@ async function generatePostId(params) {
     return maxId + 1;
 }
 
+// Esta funcion crea un nuevo post.
+// Valida el formulario, genera un ID, crea el objeto y lo guarda en la API.
 async function createPost() {
     try{
         if(!validatePostForm()) return;
@@ -109,7 +126,8 @@ async function createPost() {
     }
 }
 
-//Eliminar post 
+// Esta funcion elimina un post por su ID.
+// Pide confirmacion antes de eliminar.
 async function deletePost(id) {
     try {
         await queue(`${postsURL}/${id}`, deletes);
@@ -122,7 +140,8 @@ async function deletePost(id) {
     }
 }
 
-//Actualizar post
+// Esta funcion actualiza un post existente.
+// Pide confirmacion, valida el formulario y guarda los cambios.
 async function updatePost(id) {
     try {
         if(!confirm("Are you sure want update this post?")){
@@ -149,7 +168,8 @@ async function updatePost(id) {
     }    
 }
 
-//Inicializar formulario de creacion
+// Esta funcion inicializa el formulario de creacion de posts.
+// Conecta el evento click del boton de crear con la funcion createPost.
 async function initPostForm() {
     document.getElementById("btnCreatePost").onclick= (event)=>{
         event.preventDefault();

@@ -6,7 +6,7 @@
       "description": "santa biblia de la iglesia mormonica",
       "category": "Libros",
       "price": 30,
-      "stock": "60"
+      "stock": "56"
     },
     {
       "id": "4",
@@ -570,7 +570,7 @@
       "price": 299.99,
       "discountPercentage": 19.09,
       "rating": 2.87,
-      "stock": 64,
+      "stock": "61",
       "tags": [
         "furniture",
         "bedside tables"
@@ -2450,7 +2450,7 @@
       "price": 39.99,
       "discountPercentage": 7.46,
       "rating": 4.67,
-      "stock": 28,
+      "stock": "27",
       "tags": [
         "home decor",
         "artificial plants"
@@ -5782,7 +5782,7 @@
       "price": 129.99,
       "discountPercentage": 15.54,
       "rating": 4.15,
-      "stock": 67,
+      "stock": "64",
       "tags": [
         "electronics",
         "wireless earphones"
@@ -9947,7 +9947,7 @@
       "price": 32999.99,
       "discountPercentage": 8.23,
       "rating": 2.58,
-      "stock": 57,
+      "stock": "60",
       "tags": [
         "sedans",
         "sports cars",
@@ -11576,7 +11576,7 @@
       "description": "Zapatillas de adidas",
       "category": "Calzado",
       "price": 100,
-      "stock": 50
+      "stock": "49"
     },
     {
       "id": "197",
@@ -11600,7 +11600,7 @@
       "description": "Resolución 1920 x 1080 Marca HP Sistema operativo Windows Marca del procesador CPU Intel Procesador de gráficos GPU NVIDIA Pantalla táctil Sí Tipo de disco Unidad de estado sólido Cantidad de núcleos Ocho núcleos Con teclado con retroiluminación Sí Frecuencia de actualización 144Hz Registrado en EPEAT Sí Peso 2.31 kg Capacidad de disco duro Capacidad de disco duro: 512 GB Tamaño de pantalla 15.6 in",
       "category": "tecnologia",
       "price": 1000,
-      "stock": 20
+      "stock": "16"
     },
     {
       "id": "200",
@@ -11616,7 +11616,7 @@
       "description": "celular de apple",
       "category": "tecnologia",
       "price": 2000,
-      "stock": 16
+      "stock": "9"
     }
   ],
   "users": [
@@ -26137,22 +26137,6 @@
       "userId": 121
     },
     {
-      "id": "2",
-      "title": "He was an expert but not in a discipline",
-      "body": "He was an expert but not in a discipline that anyone could fully appreciate. He knew how to hold the cone just right so that the soft server ice-cream fell into it at the precise angle to form a perfect cone each and every time. It had taken years to perfect and he could now do it without even putting any thought behind it.",
-      "tags": [
-        "french",
-        "fiction",
-        "english"
-      ],
-      "reactions": {
-        "likes": 859,
-        "dislikes": 32
-      },
-      "views": 4884,
-      "userId": 91
-    },
-    {
       "id": "3",
       "title": "Dave watched as the forest burned up on the hill.",
       "body": "Dave watched as the forest burned up on the hill, only a few miles from her house. The car had been hastily packed and Marta was inside trying to round up the last of the pets. Dave went through his mental list of the most important papers and documents that they couldn't leave behind. He scolded himself for not having prepared these better in advance and hoped that he had remembered everything that was needed. He continued to wait for Marta to appear with the pets, but she still was nowhere to be seen.",
@@ -30123,16 +30107,6 @@
       "id": "1",
       "products": [
         {
-          "id": 168,
-          "title": "Charger SXT RWD",
-          "price": 32999.99,
-          "quantity": 3,
-          "total": 98999.97,
-          "discountPercentage": 13.39,
-          "discountedTotal": 85743.87,
-          "thumbnail": "https://cdn.dummyjson.com/products/images/vehicle/Charger%20SXT%20RWD/thumbnail.png"
-        },
-        {
           "id": 78,
           "title": "Apple MacBook Pro 14 Inch Space Grey",
           "price": 1999.99,
@@ -30156,8 +30130,8 @@
           "id": 100,
           "title": "Apple Airpods",
           "price": 129.99,
-          "quantity": 5,
-          "total": 649.95,
+          "quantity": 8,
+          "total": 1039.92,
           "discountPercentage": 12.84,
           "discountedTotal": 566.5,
           "thumbnail": "https://cdn.dummyjson.com/products/images/mobile-accessories/Apple%20Airpods/thumbnail.png"
@@ -32598,6 +32572,74 @@
       "userId": 52,
       "totalProducts": 2,
       "totalQuantity": 2
+    },
+    {
+      "id": "51",
+      "userId": 195,
+      "products": []
+    },
+    {
+      "id": "52",
+      "userId": 209,
+      "products": []
+    },
+    {
+      "id": "53",
+      "userId": 209,
+      "products": [
+        {
+          "id": 199,
+          "title": "Portátil Hp Victus 15 Intel Core I5 Fhd 144hz 8 Gb Ram",
+          "price": 1000,
+          "quantity": 4,
+          "total": 4000
+        },
+        {
+          "id": 45,
+          "title": "House Showpiece Plant",
+          "price": 39.99,
+          "quantity": 1,
+          "total": 39.99
+        },
+        {
+          "id": 196,
+          "title": "Zapatillas de volley",
+          "price": 100,
+          "quantity": 1,
+          "total": 100
+        },
+        {
+          "id": 13,
+          "title": "Bedside Table African Cherry",
+          "price": 299.99,
+          "quantity": 3,
+          "total": 899.97
+        },
+        {
+          "id": 201,
+          "title": "Iphone 18",
+          "price": 2000,
+          "quantity": 1,
+          "total": 2000
+        },
+        {
+          "id": 3,
+          "title": "Biblia",
+          "price": 30,
+          "quantity": 4,
+          "total": 120
+        }
+      ]
+    },
+    {
+      "id": "54",
+      "userId": 209,
+      "products": []
+    },
+    {
+      "id": "55",
+      "userId": 209,
+      "products": []
     }
   ],
   "$schema": "./node_modules/json-server/schema.json"

@@ -11,16 +11,17 @@
 <body>
     <header>
         <nav>
-            <a href="#" onclick="goTo('users', this); return false;">Users</a>
-            <a href="#" onclick="goTo('products', this); return false;">Products</a>
-            <a href="#" onclick="goTo('post', this); return false;">Post</a>
+            <a href="#" data-page="users" onclick="goTo('users', this); return false;">Users</a>
+            <a href="#" data-page="products" onclick="goTo('products', this); return false;">Products</a>
+            <a href="#" data-page="post" onclick="goTo('post', this); return false;">Posts</a>
+            <a href="#" data-page="carts" onclick="goTo('carts', this); return false;">Carts</a>
         </nav>
     </header>
     <div id="users" class="page active">
         <div class="container-cr-upt" id="create-update-users">
             <strong><h1>Users section</h1></strong>
             <h2 id="title-form-users">Create user</h2>
-            <form id="formCreateUsers">
+            <form id="formCreateUsers" onsubmit="event.preventDefault(); return false;">
                 <label for="cr-firstName" class="label-form">First Name</label>
                 <input type="text" class="form-control" id="cr-firstName" placeholder="Enter user first name">
                 <label for="cr-lastName" class="label-form">Last Name</label>
@@ -32,7 +33,7 @@
                 <label for="cr-phone" class="label-form">Phone</label>
                 <input type="text" class="form-control" id="cr-phone" placeholder="Enter user phone">
                 <br>
-                <button class="btn btn-success" id="btnCreateUsers">Create</button>
+                <button type="button" class="btn btn-success" id="btnCreateUsers">Create</button>
             </form>
         </div>
 
@@ -43,7 +44,7 @@
             <input type="text" class="form-control" id="idFilterUsers" placeholder="Enter the user id you want to search for" onchange="getFindByIdUser()">
             <br>
             <h3>Get all the users</h3>
-            <button class="btn btn-success" onclick="getAllUsers()">Consult</button>
+            <button type="button" class="btn btn-success" onclick="getAllUsers()">Consult</button>
             <table class="table">
                 <thead>
                     <th>ID</th>
@@ -63,7 +64,7 @@
         <div class="container-cr-upt" id="create-update-products">
             <strong><h1>Products section</h1></strong>
             <h2 id="title-form">Create product</h2>
-            <form id="formCreate">
+            <form id="formCreate" onsubmit="return false;">
             <label for="cr-title" class="label-form">Title</label>
             <input type="text" class="form-control" id="cr-title" placeholder="Enter the title of product">
             <label for="cr-description" class="label-form">Description</label>
@@ -75,7 +76,7 @@
             <label for="cr-stock" class="label-form">Stock</label>
             <input type="Number" class="form-control" id="cr-stock" placeholder="Enter the stock if product">
             <br>
-            <button class="btn btn-success" id="btnCreate">Create</button>
+            <button type="button" class="btn btn-success" id="btnCreate">Create</button>
             </form>
         </div>
 
@@ -87,7 +88,7 @@
                 <input type="text" class="form-control" id="idFilter"  placeholder="Enter the product id you want to search for" onchange="getFindByIdProduct()">
                 <br>
                 <h3>Get all the products</h3>
-                <button class="btn btn-success" onclick="getAllProducts()">Consult</button>
+                <button type="button" class="btn btn-success" onclick="getAllProducts()">Consult</button>
                 <table class="table">
                     <thead>
                         <th>ID</th>
@@ -107,7 +108,7 @@
         <div class="container-cr-upt" id="create-update-posts"></div>
         <strong><h1>Posts section</h1></strong>
         <h2 id="title-form-post">Create post</h2>
-        <form id="formCreatePost">
+        <form id="formCreatePost" onsubmit="return false;">
             <label for="cr-title-post" class="label-form">Title</label>
             <input type="text" id="cr-title-post" class="form-control" placeholder="Enter the tile of post">
             <label for="cr-body-post" class="label-form">Body</label>
@@ -120,7 +121,7 @@
             <input type="number" id="cr-views-post" class="form-control" placeholder="Enter the number of views">
             <label for="cr-userId-post" class="label-form">User id</label>
             <input type="number" id="cr-userId-post" class="form-control" placeholder="Enter the user id">
-            <button class="btn btn-success" id="btnCreatePost">Create</button>
+            <button type="button" class="btn btn-success" id="btnCreatePost">Create</button>
         </form>
 
         <div class="container-read" id="read-post">
@@ -129,7 +130,7 @@
             <input type="text" class="form-control" id="idFilterPost" placeholder="Enter the post id you want to search for" onchange="getFindByIdPost()">
             <br>
             <h3>Get all post</h3>
-            <button class="btn btn-success" onclick="getAllPosts()">Consult</button>
+            <button type="button" class="btn btn-success" onclick="getAllPosts()">Consult</button>
             <table class="table">
                 <thead>
                     <th>Id</th>
@@ -146,18 +147,79 @@
             </table>
         </div>
     </div>
+
+    <div id="carts" class="page">
+        <div class="container-cr-upt" id="create-update-carts">
+            <strong><h1>Shopping Cart</h1></strong>
+            <h2 id="title-form-carts">Create New Cart</h2>
+            <form id="formCreateCart" onsubmit="return false;">
+                <label for="cart-userId" class="label-form">User ID</label>
+                <input type="number" id="cart-userId" class="form-control" placeholder="Enter user ID" required>
+                <br>
+                <button type="button" class="btn btn-primary" id="btnCreateCart">Create Cart</button>
+            </form>
+
+            <hr>
+            <h2>Add Product to Cart</h2>
+            <form id="formAddToCart" onsubmit="return false;">
+                <label for="cart-productId" class="label-form">Product ID</label>
+                <input type="number" id="cart-productId" class="form-control" placeholder="Enter product ID">
+                <label for="cart-quantity" class="label-form">Quantity</label>
+                <input type="number" id="cart-quantity" class="form-control" placeholder="Enter quantity" value="1" min="1">
+                <label for="cart-cartId" class="label-form">Cart ID</label>
+                <input type="number" id="cart-cartId" class="form-control" placeholder="Enter cart ID" value="1">
+                <br>
+                <button type="button" class="btn btn-success" id="btnAddToCart">Add to Cart</button>
+            </form>
+        </div>
+
+        <div class="container-read" id="read-carts">
+            <h2>Your Cart</h2>
+            <h3>Filter cart by ID</h3>
+            <label for="idFilterCart">Cart ID</label>
+            <input type="text" class="form-control" id="idFilterCart" placeholder="Enter the cart id you want to search for" onchange="getFindByIdCart()">
+            <br>
+            <h3>Cart information</h3>
+            <button type="button" class="btn btn-info" onclick="loadCart()">Refresh Cart</button>
+            <button type="button" class="btn btn-danger" onclick="deleteEntireCart()">Delete Entire Cart</button>
+            <table class="table">
+                <thead>
+                    <th>Product ID</th>
+                    <th>Title</th>
+                    <th>Price</th>
+                    <th>Quantity</th>
+                    <th>Total</th>
+                    <th>Actions</th>
+                </thead>
+                <tbody id="container-carts">
+                </tbody>
+            </table>
+            <h3>Cart Summary</h3>
+            <p>Total Items: <strong id="totalItems">0</strong></p>
+            <p>Grand Total: $<strong id="grandTotal">0.00</strong></p>
+        </div>
+    </div>
     <script src="/Frotend/web/js/const.js"></script>
     <script src="/Frotend/web/js/utils.js"></script>
     <script src="/Frotend/web/js/api.js"></script>
     <script src="/Frotend/web/js/products.js"></script>
     <script src="/Frotend/web/js/users.js"></script>
     <script src="/Frotend/web/js/posts.js"></script>
+    <script src="/Frotend/web/js/carts.js"></script>
     <script>
-        // Inicializar aplicación cuando carga el DOM
+        // Run setup when the page has finished loading
         document.addEventListener('DOMContentLoaded', async () => {
+            // Block any form submit (Enter key, etc.) so the SPA does not reload
+            document.addEventListener('submit', function (e) {
+                e.preventDefault();
+            }, true);
+
+            restoreSavedPage();
+
             await initProductForm();
             await initUserForm();
             await initPostForm();
+            await initCartForm();
         });
     </script>
 </body>

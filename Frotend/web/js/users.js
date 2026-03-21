@@ -1,13 +1,24 @@
+// Este archivo maneja todas las operaciones CRUD para los usuarios.
+// Incluye crear, leer, actualizar y eliminar usuarios.
+// Tambien maneja la validacion de formularios y la interaccion con la interfaz.
 
+// ID del formulario HTML usado para crear o editar usuarios.
 const USER_FORM_ID = "formCreateUsers";
+
+// Lista de IDs de los campos del formulario de usuarios que deben ser validados.
 const USER_FIELDS = ["cr-firstName", "cr-lastName", "cr-email", "cr-phone"];
+
+// ID del contenedor HTML donde se muestran los usuarios en la tabla.
 const USER_CONTAINER_ID = "container-registers-users";
+
+// ID de la seccion de actualizacion de usuarios.
 const USER_UPDATE_ID = "create-update-users";
 
-// Validar campos del formulario
+// Esta funcion verifica si todos los campos del formulario de usuarios estan llenos.
+// Tambien valida que el email tenga un formato correcto.
+// Si hay errores, muestra alertas y devuelve falso.
 function validateUserForm() {
     const values = USER_FIELDS.map(id => document.getElementById(id).value.trim());
-    
     if (values.some(value => value === "")) {
         alert("Please fill all the fields");
         return false;
@@ -22,13 +33,15 @@ function validateUserForm() {
     return true;
 }
 
-// Validar email
+// Esta funcion verifica si un email tiene un formato valido.
+// Usa una expresion regular para comprobar el formato basico de email.
 function validateEmail(email) {
     const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
     return emailRegex.test(email);
 }
 
-// Obtener datos del formulario
+// Esta funcion obtiene los datos del formulario de usuarios.
+// Devuelve un objeto con todos los valores del formulario.
 function getUserFormData() {
     return {
         firstName: document.getElementById("cr-firstName").value.trim(),
@@ -39,13 +52,14 @@ function getUserFormData() {
     };
 }
 
-// Limpiar formulario
+// Esta funcion limpia el formulario de usuarios y lo resetea a su estado inicial.
 function clearUserForm() {
     document.getElementById(USER_FORM_ID).reset();
     resetUserForm();
 }
 
-// Resetear formulario a estado "Crear"
+// Esta funcion resetea el formulario de usuarios al estado de "Crear".
+// Cambia el titulo y el texto del boton, y configura el evento onclick.
 function resetUserForm() {
     document.getElementById("title-form-users").innerText = "Create user";
     const btnCreate = document.getElementById("btnCreateUsers");
@@ -56,7 +70,7 @@ function resetUserForm() {
     };
 }
 
-// Cargar todos los usuarios
+// Esta funcion carga todos los usuarios desde la API y los muestra en la tabla.
 async function getAllUsers() {
     try {
         const users = await queue(usersURL, get);
@@ -68,7 +82,7 @@ async function getAllUsers() {
     }
 }
 
-// Buscar usuario por ID
+// Esta funcion busca un usuario especifico por su ID y lo muestra en la tabla.
 async function getFindByIdUser() {
     try {
         const id = document.getElementById("idFilterUsers").value.trim();
@@ -87,7 +101,8 @@ async function getFindByIdUser() {
     }
 }
 
-// Generar nuevo ID para usuarios
+// Esta funcion genera un nuevo ID unico para un usuario.
+// Busca el ID mas alto entre todos los usuarios existentes y suma 1.
 async function generateUserID() {
     const users = await queue(usersURL, get);
     
@@ -99,7 +114,8 @@ async function generateUserID() {
     return maxId + 1;
 }
 
-// Crear nuevo usuario
+// Esta funcion crea un nuevo usuario.
+// Valida el formulario, genera un ID, crea el objeto y lo guarda en la API.
 async function createUser() {
     try {
         if (!validateUserForm()) return;
@@ -114,27 +130,29 @@ async function createUser() {
         alert("User created successfully");
         clearUserForm();
         await getAllUsers();
-        document.getElementById("read-users").scrollIntoView({ behavior: "smooth" });
+        scrollIntoViewIfActive("read-users");
     } catch (error) {
         console.error("Error creating user:", error);
         alert("Error creating user");
     }
 }
 
-// Eliminar usuario
+// Esta funcion elimina un usuario por su ID.
+// Pide confirmacion antes de eliminar.
 async function deleteUser(id) {
     try {
         await queue(`${usersURL}/${id}`, deletes);
         alert("User deleted successfully");
         await getAllUsers();
-        document.getElementById("read-users").scrollIntoView({ behavior: "smooth" });
+        scrollIntoViewIfActive("read-users");
     } catch (error) {
         console.error("Error deleting user:", error);
         alert("Error deleting user");
     }
 }
 
-// Actualizar usuario
+// Esta funcion actualiza un usuario existente.
+// Pide confirmacion, valida el formulario y guarda los cambios.
 async function updateUser(id) {
     try {
         if (!confirm("Are you sure you want to update this user?")) {
@@ -155,14 +173,15 @@ async function updateUser(id) {
         resetUserForm();
         clearUserForm();
         await getAllUsers();
-        document.getElementById("read-users").scrollIntoView({ behavior: "smooth" });
+        scrollIntoViewIfActive("read-users");
     } catch (error) {
         console.error("Error updating user:", error);
         alert("Error updating user");
     }
 }
 
-// Inicializar formulario de creación
+// Esta funcion inicializa el formulario de creacion de usuarios.
+// Conecta el evento click del boton de crear con la funcion createUser.
 async function initUserForm() {
     document.getElementById("btnCreateUsers").onclick = (event) => {
         event.preventDefault();
