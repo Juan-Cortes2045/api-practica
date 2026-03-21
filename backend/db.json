@@ -3,7 +3,7 @@
     {
       "id": "3",
       "title": "Biblia",
-      "description": "santa biblia de la iglesia catolica",
+      "description": "santa biblia de la iglesia mormonica",
       "category": "Libros",
       "price": 30,
       "stock": "60"
@@ -11575,28 +11575,40 @@
       "title": "Zapatillas de volley",
       "description": "Zapatillas de adidas",
       "category": "Calzado",
-      "price": 100
+      "price": 100,
+      "stock": 50
     },
     {
       "id": "197",
       "title": "Manga Naruto",
       "description": "Manga de masashi kishimoto",
       "category": "Japon",
-      "price": 30
+      "price": 30,
+      "stock": 10
     },
     {
       "id": "198",
       "title": "Manga Naruto volumen 30",
       "description": "Manga de masashi kishimoto",
       "category": "Japon",
-      "price": 30
+      "price": 30,
+      "stock": 20
     },
     {
       "id": "199",
       "title": "Portátil Hp Victus 15 Intel Core I5 Fhd 144hz 8 Gb Ram",
       "description": "Resolución 1920 x 1080 Marca HP Sistema operativo Windows Marca del procesador CPU Intel Procesador de gráficos GPU NVIDIA Pantalla táctil Sí Tipo de disco Unidad de estado sólido Cantidad de núcleos Ocho núcleos Con teclado con retroiluminación Sí Frecuencia de actualización 144Hz Registrado en EPEAT Sí Peso 2.31 kg Capacidad de disco duro Capacidad de disco duro: 512 GB Tamaño de pantalla 15.6 in",
       "category": "tecnologia",
-      "price": 1000
+      "price": 1000,
+      "stock": 20
+    },
+    {
+      "id": "200",
+      "title": "Manga Naruto volumen 17",
+      "description": "Manga del autor Masashi Kishimoto",
+      "category": "Japon",
+      "price": 30,
+      "stock": 40
     }
   ],
   "users": [
@@ -11873,76 +11885,6 @@
       "ein": "904-810",
       "ssn": "116-951-314",
       "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/97.0.4692.99 Safari/537.36",
-      "crypto": {
-        "coin": "Bitcoin",
-        "wallet": "0xb9fc2fe63b2a6c003f1c324c3bfa53259162181a",
-        "network": "Ethereum (ERC20)"
-      },
-      "role": "admin"
-    },
-    {
-      "id": "5",
-      "firstName": "Emma",
-      "lastName": "Miller",
-      "maidenName": "Johnson",
-      "age": 31,
-      "gender": "female",
-      "email": "emma.miller@x.dummyjson.com",
-      "phone": "+91 759-776-1614",
-      "username": "emmaj",
-      "password": "emmajpass",
-      "birthDate": "1994-6-13",
-      "image": "https://dummyjson.com/icon/emmaj/128",
-      "bloodGroup": "AB-",
-      "height": 192.8,
-      "weight": 63.62,
-      "eyeColor": "Green",
-      "hair": {
-        "color": "White",
-        "type": "Straight"
-      },
-      "ip": "224.126.22.183",
-      "address": {
-        "address": "607 Fourth Street",
-        "city": "Jacksonville",
-        "state": "Colorado",
-        "stateCode": "CO",
-        "postalCode": "26593",
-        "coordinates": {
-          "lat": 0.505589,
-          "lng": -157.43281
-        },
-        "country": "United States"
-      },
-      "macAddress": "32:b9:7e:8d:f5:e8",
-      "university": "Northeastern University",
-      "bank": {
-        "cardExpire": "07/30",
-        "cardNumber": "5237188057591130",
-        "cardType": "Mastercard",
-        "currency": "NZD",
-        "iban": "DE19182355652037133559"
-      },
-      "company": {
-        "department": "Human Resources",
-        "name": "Graham - Gulgowski",
-        "title": "Quality Assurance Engineer",
-        "address": {
-          "address": "1460 Sixth Street",
-          "city": "San Antonio",
-          "state": "Idaho",
-          "stateCode": "ID",
-          "postalCode": "21965",
-          "coordinates": {
-            "lat": 44.346545,
-            "lng": -26.944701
-          },
-          "country": "United States"
-        }
-      },
-      "ein": "403-505",
-      "ssn": "526-210-885",
-      "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:97.0) Gecko/20100101 Firefox/97.0",
       "crypto": {
         "coin": "Bitcoin",
         "wallet": "0xb9fc2fe63b2a6c003f1c324c3bfa53259162181a",
@@ -26159,6 +26101,14 @@
         "network": "Ethereum (ERC20)"
       },
       "role": "user"
+    },
+    {
+      "id": "209",
+      "firstName": "Juan",
+      "lastName": "Cortes",
+      "age": "18",
+      "email": "juanestebanp171@gmail.com",
+      "phone": "+57 3208697595"
     }
   ],
   "posts": [
